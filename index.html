@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GTAMods — Choose Your Upgrade</title>
+    <style>
+      :root { --purple: #6d28d9; --violet: #8b5cf6; --ink: #120b26; --muted: #cfc4ea; --line: rgba(255,255,255,.16); }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; color: #fff; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #301066; overflow-x: hidden; }
+      body::before, body::after { content: ""; position: fixed; width: 520px; height: 520px; border-radius: 50%; filter: blur(10px); opacity: .4; z-index: -1; }
+      body::before { top: -280px; left: -180px; background: #be56ff; }
+      body::after { right: -220px; bottom: -260px; background: #3b82f6; }
+      .wrap { width: min(1160px, calc(100% - 40px)); margin: auto; }
+      nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+      .brand-block { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+      .trusted { color: #e9d5ff; font-size: .68rem; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; }
+      .trusted::before { content: "✓"; display: inline-grid; place-items: center; width: 14px; height: 14px; margin-right: 5px; border-radius: 50%; color: #4c1d95; background: #c4b5fd; font-size: .62rem; }
+      .safety { padding: 5px 8px; border: 1px solid rgba(134,239,172,.3); border-radius: 7px; color: #dcfce7; background: rgba(22,101,52,.2); font-size: .65rem; font-weight: 800; letter-spacing: .035em; text-transform: uppercase; }
+      .safety::before { content: "✦"; margin-right: 5px; color: #86efac; }
+      .brand { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 850; letter-spacing: -.04em; }
+      .badge { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(135deg,#a855f7,#4338ca); font-size: .8rem; }
+      .online { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(20,8,52,.3); color: var(--muted); font-size: .8rem; }
+      .online i { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 12px #4ade80; }
+      .discord-link { position: fixed; top: 16px; left: 50%; z-index: 5; transform: translateX(-50%); padding: 11px 19px; border: 1px solid #e9d5ff; border-radius: 999px; color: white; background: linear-gradient(135deg, #9333ea, #5865f2); box-shadow: 0 0 0 4px rgba(196,181,253,.16), 0 13px 32px rgba(76,29,149,.52); font-size: .86rem; font-weight: 850; letter-spacing: .01em; text-align: center; text-decoration: none; white-space: nowrap; animation: discordGlow 2s ease-in-out infinite; }
+      .discord-link::before { content: "✦"; margin-right: 7px; color: #fef3c7; }
+      .discord-link:hover { background: linear-gradient(135deg, #a855f7, #6674ff); transform: translateX(-50%) scale(1.06); }
+      @keyframes discordGlow { 50% { box-shadow: 0 0 0 7px rgba(196,181,253,.13), 0 16px 37px rgba(76,29,149,.66); } }
+      .support-button { position: fixed; top: 68px; right: 23px; z-index: 5; display: inline-flex; width: auto; align-items: center; gap: 6px; padding: 8px 11px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; color: white; background: #7c3aed; box-shadow: 0 10px 28px rgba(25,5,64,.32); font-size: .75rem; }
+      .support-button:hover { background: #8b5cf6; }
+      .risk-disclaimer { position: fixed; bottom: 18px; left: 20px; z-index: 4; max-width: 270px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 10px; color: #ddd6fe; background: rgba(31,10,70,.82); box-shadow: 0 10px 24px rgba(15,3,43,.22); font-size: .7rem; line-height: 1.4; }
+      .risk-disclaimer strong { display: block; margin-bottom: 2px; color: #fff; font-size: .72rem; }
+      header { text-align: center; padding: 64px 0 45px; }
+      .eyebrow { display: inline-block; margin-bottom: 17px; padding: 7px 12px; color: #e9d5ff; border: 1px solid rgba(233,213,255,.35); border-radius: 999px; background: rgba(110,42,205,.28); font-size: .76rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+      h1 { max-width: 760px; margin: 0 auto; font-size: clamp(2.7rem, 7vw, 5.8rem); line-height: .95; letter-spacing: -.075em; }
+      h1 span { color: #d8b4fe; }
+      header p { max-width: 570px; margin: 21px auto 0; color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+      .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-bottom: 54px; }
+      .plan { position: relative; display: flex; flex-direction: column; min-height: 410px; padding: 25px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.045)); box-shadow: 0 18px 45px rgba(15, 3, 43, .2); backdrop-filter: blur(12px); transition: transform .2s, border-color .2s, background .2s; }
+      .plan:hover { transform: translateY(-7px); border-color: rgba(232, 185, 255, .72); background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.07)); }
+      .plan.popular { border-color: #d8b4fe; background: linear-gradient(155deg, rgba(168,85,247,.39), rgba(255,255,255,.075)); }
+      .ribbon { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); padding: 6px 10px; white-space: nowrap; border-radius: 999px; background: #f5d0fe; color: #4c1d95; font-size: .67rem; font-weight: 900; letter-spacing: .08em; }
+      .plan h2 { margin: 0; font-size: 1.25rem; letter-spacing: -.03em; }
+      .price { margin: 17px 0 22px; font-size: 3.1rem; font-weight: 850; line-height: 1; letter-spacing: -.08em; }
+      .price small { margin-left: 4px; color: var(--muted); font-size: .85rem; font-weight: 600; letter-spacing: 0; }
+      ul { flex: 1; margin: 0 0 22px; padding: 0; list-style: none; }
+      li { display: flex; gap: 9px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.1); color: #eee9ff; font-size: .9rem; line-height: 1.35; }
+      li::before { content: "✓"; color: #d8b4fe; font-weight: 900; }
+      button { width: 100%; padding: 13px 12px; border: 0; border-radius: 11px; cursor: pointer; background: #fff; color: #3b116b; font: inherit; font-size: .9rem; font-weight: 850; transition: transform .15s, background .15s; }
+      .popular button { background: #e9d5ff; }
+      button:hover { transform: scale(1.025); background: #f3e8ff; }
+      .support { display: flex; align-items: center; justify-content: center; gap: 13px; margin: 0 auto 18px; padding: 16px 20px; max-width: 560px; border: 1px solid rgba(216,180,254,.35); border-radius: 14px; background: rgba(82,30,156,.32); text-align: left; }
+      .support-icon { display: grid; flex: 0 0 auto; place-items: center; width: 37px; height: 37px; border-radius: 10px; background: #8b5cf6; font-size: 1.05rem; font-weight: 900; }
+      .support strong { display: block; font-size: .88rem; } .support span { color: #d7cfed; font-size: .8rem; }
+      .support code { color: #f3e8ff; font-family: inherit; font-weight: 850; }
+      .notice { margin: 0 auto 56px; padding: 16px 20px; max-width: 760px; border: 1px solid var(--line); border-radius: 14px; color: #d7cfed; background: rgba(20,8,52,.28); text-align: center; font-size: .82rem; line-height: 1.5; }
+      footer { padding: 25px 0 34px; border-top: 1px solid rgba(255,255,255,.12); color: #c5bae3; font-size: .78rem; text-align: center; }
+      dialog { width: min(440px, calc(100% - 36px)); padding: 0; border: 1px solid rgba(255,255,255,.2); border-radius: 20px; color: white; background: #291052; box-shadow: 0 30px 90px #10051f; }
+      dialog::backdrop { background: rgba(10,2,24,.72); backdrop-filter: blur(5px); }
+      .modal { padding: 28px; } .modal h2 { margin: 0 0 8px; } .modal p { color: var(--muted); line-height: 1.5; }
+      .modal label { display: block; margin: 20px 0 7px; font-size: .85rem; font-weight: 750; } .modal input { width: 100%; padding: 13px; border: 1px solid var(--line); border-radius: 10px; outline: 0; color: white; background: rgba(255,255,255,.08); font: inherit; }
+      .modal-actions { display: flex; gap: 10px; margin-top: 18px; } .modal-actions button:last-child { color: white; background: #7c3aed; }
+      .cashapp-tag { margin: 18px 0 8px; padding: 15px; border: 1px solid rgba(110,231,183,.35); border-radius: 12px; color: #d1fae5; background: rgba(6,95,70,.24); text-align: center; font-size: 1.45rem; font-weight: 900; letter-spacing: -.04em; }
+      .payment-amount { color: #d8b4fe; font-size: 1.35rem; font-weight: 900; }
+      .support-dialog { position: fixed; top: 112px; right: 23px; left: auto; width: min(350px, calc(100% - 30px)); margin: 0; }
+      .support-dialog .modal { padding: 20px; }
+      .support-dialog .modal h2 { font-size: 1.2rem; }
+      .support-dialog .modal p { margin: 7px 0 0; font-size: .86rem; }
+      .support-dialog .modal label { margin-top: 14px; }
+      .support-dialog textarea { width: 100%; min-height: 76px; padding: 11px; resize: vertical; border: 1px solid var(--line); border-radius: 10px; outline: 0; color: white; background: rgba(255,255,255,.08); font: inherit; }
+      @media (max-width: 900px) { .plans { grid-template-columns: repeat(2, 1fr); } .plan { min-height: 350px; } }
+      @media (max-width: 620px) { .discord-link { top: 72px; max-width: calc(100% - 28px); white-space: normal; } }
+      @media (max-width: 520px) { .wrap { width: min(100% - 28px, 1160px); } nav { padding-top: 18px; } header { padding-top: 92px; } .plans { grid-template-columns: 1fr; } .plan { min-height: auto; } .support-button { top: 61px; right: 14px; } .support-dialog { top: 105px; right: 14px; } .risk-disclaimer { bottom: 10px; left: 10px; max-width: 235px; } }
+    </style>
+  </head>
+  <body>
+    <button class="support-button" id="supportButton" type="button" aria-label="Open support"><span>?</span> Support</button>
+    <a class="discord-link" href="https://discord.gg/bsGUsVMQ3" target="_blank" rel="noopener noreferrer">Join our Discord for further help &amp; more deals</a>
+    <aside class="risk-disclaimer"><strong>Use at your own risk</strong>GTAMods is not responsible for issues related to platform actions or account changes.</aside>
+    <main class="wrap">
+      <nav><div class="brand-block"><div class="trusted">Trusted by over 1,000 people</div><div class="safety">Account safety is our priority</div><div class="brand"><span class="badge">GTM</span> GTAMods</div></div><div class="online"><i></i>Support online</div></nav>
+      <header><div class="eyebrow">GTA V upgrade packages</div><h1>Pick your <span>next level.</span></h1><p>Choose the package that fits your game. Select a plan below to start your order.</p></header>
+      <section class="plans" aria-label="GTAMods packages">
+        <article class="plan"><h2>Starter Boost</h2><div class="price">$5<small>one time</small></div><ul><li>$3 million in-game cash</li><li>Your preferred level</li><li>Fast order support</li></ul><button data-plan="Starter Boost — $5">Choose Starter</button></article>
+        <article class="plan popular"><div class="ribbon">MOST FLEXIBLE</div><h2>Custom Build</h2><div class="price">$10<small>one time</small></div><ul><li>Customize your order</li><li>Up to $10 million in-game cash</li><li>Built around your choices</li></ul><button data-plan="Custom Build — $10">Customize Mine</button></article>
+        <article class="plan"><h2>Power Boost</h2><div class="price">$25<small>one time</small></div><ul><li>$30 million in-game cash</li><li>Your preferred level</li><li>Priority order support</li></ul><button data-plan="Power Boost — $25">Choose Power</button></article>
+        <article class="plan"><h2>Ultimate</h2><div class="price">$50<small>one time</small></div><ul><li>$100 million in-game cash</li><li>Your preferred level</li><li>Cars and weapons of your choice</li></ul><button data-plan="Ultimate — $50">Go Ultimate</button></article>
+      </section>
+      <div class="support"><div class="support-icon">D</div><div><strong>Support &amp; questions</strong><span>Add <code>dnv536</code> on Discord and we’ll be happy to help.</span></div></div>
+      <p class="notice">Please review the game platform’s rules before ordering. GTAMods is an independent service and is not affiliated with Rockstar Games or Take-Two Interactive.</p>
+      <footer>© 2026 GTAMods · Independent gaming service</footer>
+    </main>
+    <dialog id="orderDialog"><form class="modal" id="orderForm"><h2 id="modalTitle">Start your order</h2><p>Enter your email before paying so we know where to send your package. For questions, add <strong>dnv536</strong> on Discord.</p><label for="contact">Your email address</label><input id="contact" name="contact" type="email" placeholder="you@example.com" required /><div class="modal-actions"><button type="button" onclick="this.closest('dialog').close('cancel')">Cancel</button><button type="submit">Continue to payment</button></div></form></dialog>
+    <dialog id="paymentDialog"><div class="modal"><h2>Your payment details</h2><p>Pay the exact amount of your selected package here:</p><div class="cashapp-tag">$cam12170</div><p class="payment-amount" id="paymentAmount">$0</p><p>The Cash App profile should show someone sitting on a bench. After you pay, send the Gmail draft that opened. Once payment is confirmed, your package information will be sent to the email you provided.</p><div class="modal-actions"><button type="button" id="closePayment">Done</button></div></div></dialog>
+    <dialog class="support-dialog" id="supportDialog"><form class="modal" id="supportForm"><h2>How can we help?</h2><p>For fast support, add <strong>dnv536</strong> on Discord. Or send a message below.</p><label for="supportName">Your name or Discord</label><input id="supportName" name="supportName" placeholder="Your username" required /><label for="supportMessage">Your question</label><textarea id="supportMessage" name="supportMessage" placeholder="Type your message here..." required></textarea><div class="modal-actions"><button type="button" id="closeSupport">Cancel</button><button type="submit">Send message</button></div></form></dialog>
+    <script>
+      const dialog = document.querySelector('#orderDialog');
+      const title = document.querySelector('#modalTitle');
+      const paymentDialog = document.querySelector('#paymentDialog');
+      let selectedPlan = '';
+      document.querySelectorAll('[data-plan]').forEach(button => button.addEventListener('click', () => { selectedPlan = button.dataset.plan; title.textContent = selectedPlan; dialog.showModal(); }));
+      document.querySelector('#orderForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const email = document.querySelector('#contact').value.trim();
+        const amount = selectedPlan.match(/\$(\d+)/)[1];
+        const subject = encodeURIComponent('GTAMods order request: ' + selectedPlan);
+        const body = encodeURIComponent(
+          'IMPORTANT — Before sending this email, go back to the GTAMods website and pay the exact amount ($' + amount + ') to Cash App tag $cam12170. The Cash App profile should show someone sitting on a bench. Once you have paid, send this email. After payment is confirmed, your package information will be sent to your email address.\n\n' +
+          'New GTAMods order\n\n' +
+          'Package: ' + selectedPlan + '\n' +
+          'Customer email: ' + email + '\n' +
+          'Amount due: $' + amount
+        );
+        const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=gavinsins57@gmail.com&su=' + subject + '&body=' + body;
+        window.open(gmailUrl, '_blank');
+        document.querySelector('#paymentAmount').textContent = '$' + amount;
+        dialog.close();
+        paymentDialog.showModal();
+      });
+      document.querySelector('#closePayment').addEventListener('click', () => paymentDialog.close());
+      const supportDialog = document.querySelector('#supportDialog');
+      document.querySelector('#supportButton').addEventListener('click', () => supportDialog.showModal());
+      document.querySelector('#closeSupport').addEventListener('click', () => supportDialog.close());
+      document.querySelector('#supportForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = document.querySelector('#supportName').value.trim();
+        const message = document.querySelector('#supportMessage').value.trim();
+        const subject = encodeURIComponent('GTAMods support request from ' + name);
+        const body = encodeURIComponent('Send this email and we will respond as fast as we can. Please describe your problem as best as you can.\n\nName or Discord: ' + name + '\n\nQuestion:\n' + message);
+        const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=gavinsins57@gmail.com&su=' + subject + '&body=' + body;
+        window.open(gmailUrl, '_blank');
+        supportDialog.close();
+      });
+    </script>
+  </body>
+</html>

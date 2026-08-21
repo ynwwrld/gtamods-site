@@ -28,6 +28,8 @@
       @keyframes discordGlow { 50% { box-shadow: 0 0 0 7px rgba(196,181,253,.13), 0 16px 37px rgba(76,29,149,.66); } }
       .support-button { position: fixed; top: 68px; right: 23px; z-index: 5; display: inline-flex; width: auto; align-items: center; gap: 6px; padding: 8px 11px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; color: white; background: #7c3aed; box-shadow: 0 10px 28px rgba(25,5,64,.32); font-size: .75rem; }
       .support-button:hover { background: #8b5cf6; }
+      .video-jump { position: fixed; top: 110px; right: 23px; z-index: 5; display: inline-flex; width: auto; align-items: center; gap: 6px; padding: 9px 12px; border: 1px solid rgba(254,243,199,.65); border-radius: 999px; color: #fff; background: linear-gradient(135deg, #ea580c, #dc2626); box-shadow: 0 10px 28px rgba(69,10,10,.34); font-size: .75rem; font-weight: 850; }
+      .video-jump:hover { background: linear-gradient(135deg, #f97316, #ef4444); transform: scale(1.04); }
       .risk-disclaimer { position: fixed; bottom: 18px; left: 20px; z-index: 4; max-width: 270px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 10px; color: #ddd6fe; background: rgba(31,10,70,.82); box-shadow: 0 10px 24px rgba(15,3,43,.22); font-size: .7rem; line-height: 1.4; }
       .risk-disclaimer strong { display: block; margin-bottom: 2px; color: #fff; font-size: .72rem; }
       header { text-align: center; padding: 64px 0 45px; }
@@ -35,7 +37,7 @@
       h1 { max-width: 760px; margin: 0 auto; font-size: clamp(2.7rem, 7vw, 5.8rem); line-height: .95; letter-spacing: -.075em; }
       h1 span { color: #d8b4fe; }
       header p { max-width: 570px; margin: 21px auto 0; color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
-      .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-bottom: 54px; }
+      .plans { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding-bottom: 54px; }
       .plan { position: relative; display: flex; flex-direction: column; min-height: 410px; padding: 25px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.045)); box-shadow: 0 18px 45px rgba(15, 3, 43, .2); backdrop-filter: blur(12px); transition: transform .2s, border-color .2s, background .2s; }
       .plan:hover { transform: translateY(-7px); border-color: rgba(232, 185, 255, .72); background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.07)); }
       .plan.popular { border-color: #d8b4fe; background: linear-gradient(155deg, rgba(168,85,247,.39), rgba(255,255,255,.075)); }
@@ -54,6 +56,15 @@
       .support strong { display: block; font-size: .88rem; } .support span { color: #d7cfed; font-size: .8rem; }
       .support code { color: #f3e8ff; font-family: inherit; font-weight: 850; }
       .notice { margin: 0 auto 56px; padding: 16px 20px; max-width: 760px; border: 1px solid var(--line); border-radius: 14px; color: #d7cfed; background: rgba(20,8,52,.28); text-align: center; font-size: .82rem; line-height: 1.5; }
+      .video-section { max-width: 820px; margin: 0 auto 56px; text-align: center; }
+      .video-section h2 { margin: 0 0 9px; font-size: 1.55rem; letter-spacing: -.04em; }
+      .video-section p { margin: 0 0 18px; color: var(--muted); font-size: .9rem; }
+      .video-frame { overflow: hidden; border: 1px solid rgba(216,180,254,.35); border-radius: 18px; background: #16082f; box-shadow: 0 22px 48px rgba(15,3,43,.32); aspect-ratio: 16 / 9; }
+      .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+      .video-fallback { display: none; height: 100%; place-items: center; padding: 24px; color: white; background: radial-gradient(circle at top, #7c3aed, #16082f 65%); font-weight: 850; text-decoration: none; }
+      .video-fallback span { padding: 13px 18px; border-radius: 999px; background: #ff0033; box-shadow: 0 8px 22px rgba(0,0,0,.32); }
+      html.local-preview .video-frame iframe { display: none; }
+      html.local-preview .video-fallback { display: grid; }
       footer { padding: 25px 0 34px; border-top: 1px solid rgba(255,255,255,.12); color: #c5bae3; font-size: .78rem; text-align: center; }
       dialog { width: min(440px, calc(100% - 36px)); padding: 0; border: 1px solid rgba(255,255,255,.2); border-radius: 20px; color: white; background: #291052; box-shadow: 0 30px 90px #10051f; }
       dialog::backdrop { background: rgba(10,2,24,.72); backdrop-filter: blur(5px); }
@@ -62,7 +73,7 @@
       .modal-actions { display: flex; gap: 10px; margin-top: 18px; } .modal-actions button:last-child { color: white; background: #7c3aed; }
       .cashapp-tag { margin: 18px 0 8px; padding: 15px; border: 1px solid rgba(110,231,183,.35); border-radius: 12px; color: #d1fae5; background: rgba(6,95,70,.24); text-align: center; font-size: 1.45rem; font-weight: 900; letter-spacing: -.04em; }
       .payment-amount { color: #d8b4fe; font-size: 1.35rem; font-weight: 900; }
-      .support-dialog { position: fixed; top: 112px; right: 23px; left: auto; width: min(350px, calc(100% - 30px)); margin: 0; }
+      .support-dialog { position: fixed; top: 153px; right: 23px; left: auto; width: min(350px, calc(100% - 30px)); margin: 0; }
       .support-dialog .modal { padding: 20px; }
       .support-dialog .modal h2 { font-size: 1.2rem; }
       .support-dialog .modal p { margin: 7px 0 0; font-size: .86rem; }
@@ -70,11 +81,13 @@
       .support-dialog textarea { width: 100%; min-height: 76px; padding: 11px; resize: vertical; border: 1px solid var(--line); border-radius: 10px; outline: 0; color: white; background: rgba(255,255,255,.08); font: inherit; }
       @media (max-width: 900px) { .plans { grid-template-columns: repeat(2, 1fr); } .plan { min-height: 350px; } }
       @media (max-width: 620px) { .discord-link { top: 72px; max-width: calc(100% - 28px); white-space: normal; } }
-      @media (max-width: 520px) { .wrap { width: min(100% - 28px, 1160px); } nav { padding-top: 18px; } header { padding-top: 92px; } .plans { grid-template-columns: 1fr; } .plan { min-height: auto; } .support-button { top: 61px; right: 14px; } .support-dialog { top: 105px; right: 14px; } .risk-disclaimer { bottom: 10px; left: 10px; max-width: 235px; } }
+      @media (max-width: 520px) { .wrap { width: min(100% - 28px, 1160px); } nav { padding-top: 18px; } header { padding-top: 92px; } .plans { grid-template-columns: 1fr; } .plan { min-height: auto; } .support-button { top: 61px; right: 14px; } .video-jump { top: 101px; right: 14px; } .support-dialog { top: 145px; right: 14px; } .risk-disclaimer { bottom: 10px; left: 10px; max-width: 235px; } }
     </style>
   </head>
   <body>
+    <script>if (location.protocol === 'file:') document.documentElement.classList.add('local-preview');</script>
     <button class="support-button" id="supportButton" type="button" aria-label="Open support"><span>?</span> Support</button>
+    <button class="video-jump" id="videoJump" type="button">▶ See it in action</button>
     <a class="discord-link" href="https://discord.gg/bsGUsVMQ3" target="_blank" rel="noopener noreferrer">Join our Discord for further help &amp; more deals</a>
     <aside class="risk-disclaimer"><strong>Use at your own risk</strong>GTAMods is not responsible for issues related to platform actions or account changes.</aside>
     <main class="wrap">
@@ -85,9 +98,11 @@
         <article class="plan popular"><div class="ribbon">MOST FLEXIBLE</div><h2>Custom Build</h2><div class="price">$10<small>one time</small></div><ul><li>Customize your order</li><li>Up to $10 million in-game cash</li><li>Built around your choices</li></ul><button data-plan="Custom Build — $10">Customize Mine</button></article>
         <article class="plan"><h2>Power Boost</h2><div class="price">$25<small>one time</small></div><ul><li>$30 million in-game cash</li><li>Your preferred level</li><li>Priority order support</li></ul><button data-plan="Power Boost — $25">Choose Power</button></article>
         <article class="plan"><h2>Ultimate</h2><div class="price">$50<small>one time</small></div><ul><li>$100 million in-game cash</li><li>Your preferred level</li><li>Cars and weapons of your choice</li></ul><button data-plan="Ultimate — $50">Go Ultimate</button></article>
+        <article class="plan"><h2>PS5 Option</h2><div class="price">$60<small>one time</small></div><ul><li>For PS5 users</li><li>$50 million in-game cash</li><li>Maximum level</li><li>Modded cars</li></ul><button data-plan="PS5 Option — $60">Choose PS5</button></article>
       </section>
       <div class="support"><div class="support-icon">D</div><div><strong>Support &amp; questions</strong><span>Add <code>dnv536</code> on Discord and we’ll be happy to help.</span></div></div>
       <p class="notice">Please review the game platform’s rules before ordering. GTAMods is an independent service and is not affiliated with Rockstar Games or Take-Two Interactive.</p>
+      <section class="video-section" id="video" aria-label="GTAMods video"><h2>See GTAMods in action</h2><p>Watch our latest video.</p><div class="video-frame"><iframe src="https://www.youtube.com/embed/zVVVaNxUtPE" title="GTAMods video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a class="video-fallback" href="https://www.youtube.com/watch?v=zVVVaNxUtPE" target="_blank" rel="noopener noreferrer"><span>▶ Watch video on YouTube</span></a></div></section>
       <footer>© 2026 GTAMods · Independent gaming service</footer>
     </main>
     <dialog id="orderDialog"><form class="modal" id="orderForm"><h2 id="modalTitle">Start your order</h2><p>Enter your email before paying so we know where to send your package. For questions, add <strong>dnv536</strong> on Discord.</p><label for="contact">Your email address</label><input id="contact" name="contact" type="email" placeholder="you@example.com" required /><div class="modal-actions"><button type="button" onclick="this.closest('dialog').close('cancel')">Cancel</button><button type="submit">Continue to payment</button></div></form></dialog>
@@ -119,6 +134,7 @@
       });
       document.querySelector('#closePayment').addEventListener('click', () => paymentDialog.close());
       const supportDialog = document.querySelector('#supportDialog');
+      document.querySelector('#videoJump').addEventListener('click', () => document.querySelector('#video').scrollIntoView({ behavior: 'smooth', block: 'center' }));
       document.querySelector('#supportButton').addEventListener('click', () => supportDialog.showModal());
       document.querySelector('#closeSupport').addEventListener('click', () => supportDialog.close());
       document.querySelector('#supportForm').addEventListener('submit', (event) => {
